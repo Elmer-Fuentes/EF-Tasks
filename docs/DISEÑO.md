@@ -27,7 +27,7 @@ Proyecto: EF Tasks — Elmer Fuentes, Universidad Galileo.
 └──────────────────────┘  └──────────────────────┘
 ```
 
-Los valores son ilustrativos y la aplicación inicia vacía. Inicio muestra contadores y progreso. Nueva tarea valida los campos. Listado permite filtrar, completar, reabrir y eliminar. Detalle presenta los datos completos. La eliminación requiere confirmación. En móvil la navegación está abajo. En escritorio pasa a la cabecera y el resumen se coloca junto a las tareas recientes. En pantallas anchas, las tarjetas del listado se organizan en dos columnas.
+Los valores del wireframe son ilustrativos. En la primera apertura se cargan las tres tareas ficticias del PDF. Inicio muestra contadores y progreso. Nueva tarea valida los campos. Listado permite filtrar, completar, reabrir y eliminar. Detalle presenta los datos completos. La eliminación requiere confirmación. En móvil la navegación está abajo. En escritorio pasa a la cabecera y el resumen se coloca junto a las tareas recientes. En pantallas anchas, las tarjetas del listado se organizan en dos columnas.
 
 ## Modelo de datos
 
