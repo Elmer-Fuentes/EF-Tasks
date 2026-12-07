@@ -27,7 +27,7 @@ Proyecto: EF Tasks — Elmer Fuentes, Universidad Galileo.
 └──────────────────────┘  └──────────────────────┘
 ```
 
-Los valores son ilustrativos; la aplicación inicia vacía. Inicio muestra contadores y progreso; Nueva tarea valida los campos; Listado permite filtrar, completar, reabrir y eliminar; Detalle presenta los datos completos. La navegación inferior permite regresar al inicio o a las listas. La eliminación requiere confirmación. El diseño es adaptable, con botones táctiles y etiquetas accesibles.
+Los valores son ilustrativos y la aplicación inicia vacía. Inicio muestra contadores y progreso. Nueva tarea valida los campos. Listado permite filtrar, completar, reabrir y eliminar. Detalle presenta los datos completos. La eliminación requiere confirmación. En móvil la navegación está abajo. En escritorio pasa a la cabecera y el resumen se coloca junto a las tareas recientes. En pantallas anchas, las tarjetas del listado se organizan en dos columnas.
 
 ## Modelo de datos
 
