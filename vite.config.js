@@ -9,7 +9,7 @@ export default defineConfig({build:{assetsInlineLimit:0},plugins:[{
   * @date 2026-12-07
   */
  generateBundle:{order:'post',handler(_,bundle){
-  const publicFiles=['manifest.webmanifest','icon-192.png','icon-512.png'];
+  const publicFiles=['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
   const files=[...new Set(['/','/index.html',...publicFiles.map(f=>'/'+f),...Object.keys(bundle).map(f=>'/'+f)])];
   if(!files.some(f=>f.endsWith('.wasm')))throw new Error('SQLite WASM no está incluido en la compilación');
   const hash=createHash('sha256');
