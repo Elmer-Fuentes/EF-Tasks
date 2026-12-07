@@ -17,7 +17,11 @@ export default defineConfig({build:{assetsInlineLimit:0},plugins:[{
   for(const f of publicFiles)hash.update(readFileSync(new URL('./public/'+f,import.meta.url)));
   const source=`const CACHE='ef-tasks-sqlite-${hash.digest('hex').slice(0,16)}';
 const FILES=${JSON.stringify(files)};
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ await cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})));
+ await self.skipWaiting();
+})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('ef-tasks-')&&key!==CACHE)await caches.delete(key);
  await self.clients.claim();
