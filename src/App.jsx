@@ -79,7 +79,17 @@ export default function App(){
   * @date 2026-12-07
   */
  function taskRow(t){return <TaskRow key={t.id} t={t} toggle={toggle} remove={remove} open={id=>{setSelected(id);go('detail')}}/>}
- return <div className="shell"><header><div className="brand"><span className="logo">✓</span><div><strong>EF Tasks</strong><small>Organiza tu día</small></div></div><button className="install" onClick={installApp}>Instalar</button></header><main>
+ return <div className="shell">
+ <header>
+  <div className="brand"><span className="logo" aria-hidden="true">✓</span><div><strong>EF Tasks</strong><small>Organiza tu día</small></div></div>
+  <nav aria-label="Navegación principal">
+   <button aria-current={page==='home'?'page':undefined} className={page==='home'?'current':''} onClick={()=>go('home')}><span aria-hidden="true">⌂</span>Inicio</button>
+   <button aria-current={page==='list'&&status!=='Completadas'?'page':undefined} className={page==='list'&&status!=='Completadas'?'current':''} onClick={()=>list()}><span aria-hidden="true">☷</span>Tareas</button>
+   <button aria-current={page==='list'&&status==='Completadas'?'page':undefined} className={page==='list'&&status==='Completadas'?'current':''} onClick={()=>list('Completadas')}><span aria-hidden="true">✓</span>Completadas</button>
+  </nav>
+  <button className="install" onClick={installApp}>Instalar</button>
+ </header>
+ <main>
  {!online&&<p className="offline">Sin conexión · tus tareas se guardan en este dispositivo.</p>}{error&&<p role="alert" className="error">{error}</p>}{notice&&<p role="status" className="notice">{notice}</p>}
  {loading&&<p role="status">Abriendo base de datos SQLite…</p>}{!loading&&!ready&&<button className="primary" onClick={initialize}>Reintentar</button>}
  <fieldset disabled={!ready||busy} style={{border:0,padding:0,margin:0,minWidth:0}} aria-busy={busy||loading}>
@@ -87,5 +97,5 @@ export default function App(){
  {ready&&page==='new'&&<NewTaskPage form={form} setForm={setForm} submit={submit} go={go} />}
  {ready&&page==='list'&&<TaskListPage status={status} setStatus={setStatus} type={type} setType={setType} tasks={tasks} taskRow={taskRow} add={add} />}
  {ready&&page==='detail'&&detail&&<TaskDetailPage detail={detail} go={go} toggle={toggle} remove={remove} />}
- </fieldset></main><nav aria-label="Navegación principal"><button className={page==='home'?'current':''} onClick={()=>go('home')}><span>⌂</span>Inicio</button><button className={ready&&page==='list'&&status!=='Completadas'?'current':''} onClick={()=>list()}><span>☷</span>Tareas</button><button className={ready&&page==='list'&&status==='Completadas'?'current':''} onClick={()=>list('Completadas')}><span>✓</span>Completadas</button></nav></div>
+ </fieldset></main></div>
 }
