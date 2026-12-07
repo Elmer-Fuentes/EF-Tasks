@@ -1,4 +1,30 @@
 import {SCHEMA,SQL} from './schema.js';
+const DEMO_TASKS = [
+ {id:'7e3b0461-6872-4d47-84b7-c002b4e87c11',name:'Preparar informe',description:'Revisar el informe antes de entregarlo.',type:'Trabajo',completed:false,createdAt:'2026-12-07T15:00:00.000Z'},
+ {id:'7e3b0461-6872-4d47-84b7-c002b4e87c12',name:'Compras de la casa',description:'Comprar los materiales de la lista.',type:'Casa',completed:true,createdAt:'2026-12-07T15:01:00.000Z'},
+ {id:'7e3b0461-6872-4d47-84b7-c002b4e87c13',name:'Cotizar pedido',description:'Enviar el presupuesto.',type:'Negocios',completed:false,createdAt:'2026-12-07T15:02:00.000Z'}
+];
+
+/**
+ * Inserta una tarea con parámetros SQL.
+ * @author Elmer Fuentes
+ * @date 2026-12-07
+ */
+function insertTask(db,task){
+ db.run(SQL.insert,[task.id,task.name,task.description,task.type,task.completed?1:0,task.createdAt]);
+}
+
+/**
+ * Carga las tareas del PDF únicamente cuando la base está vacía.
+ * @author Elmer Fuentes
+ * @date 2026-12-07
+ */
+function loadExamples(db){
+ if(!db.exec(SQL.hasTasks).length){
+  for(const task of DEMO_TASKS)insertTask(db,task);
+ }
+}
+
 // SQLite is the source of truth; IndexedDB stores only the exported binary database.
 /**
  * Abre IndexedDB y crea el almacén de la base SQLite durante la primera apertura.
@@ -48,6 +74,7 @@ export function createRepository(engine,storage){
    try{
     db=request.result===undefined?new engine.Database():new engine.Database(new Uint8Array(request.result));
     db.run(SCHEMA);
+    if(request.result===undefined)loadExamples(db);
     if(operation)operation(db);
     result=readRows(db);
     if(operation||request.result===undefined)store.put(db.export(),'main');
@@ -56,7 +83,7 @@ export function createRepository(engine,storage){
  });}
  return {
   /**
-   * Lee las tareas guardadas y crea la base vacía en el primer acceso.
+   * Lee las tareas guardadas y precarga los ejemplos si es el primer acceso.
    * @author Elmer Fuentes
    * @date 2026-12-07
    */
@@ -66,7 +93,13 @@ export function createRepository(engine,storage){
    * @author Elmer Fuentes
    * @date 2026-12-07
    */
-  add:t=>transact(db=>db.run(SQL.insert,[t.id,t.name,t.description,t.type,t.completed?1:0,t.createdAt])),
+  add:t=>transact(db=>insertTask(db,t)),
+  /**
+   * Carga los ejemplos a solicitud del usuario si la base sigue vacía.
+   * @author Elmer Fuentes
+   * @date 2026-12-07
+   */
+  loadExamples:()=>transact(loadExamples),
   /**
    * Alterna el estado de la tarea identificada y devuelve la lista actualizada.
    * @author Elmer Fuentes
