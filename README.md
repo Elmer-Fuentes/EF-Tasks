@@ -3,6 +3,8 @@ Proyecto final de Introducción al Desarrollo de Aplicaciones Móviles — Unive
 
 Autor: Elmer Fuentes.
 
+[PDF de entrega](docs/Entrega-EF-Tasks.pdf) con los enlaces, wireframes, pasos de prueba y capturas de la aplicación.
+
 La importación inicial se organizó en un commit por archivo. Las fechas de autor
 del 4 al 7 de diciembre de 2026 ordenan esa importación retrospectiva. La fecha
 de registro de Git indica cuándo se armaron los commits.
@@ -41,7 +43,7 @@ Abrir http://localhost:4173. En un teléfono utilizar un despliegue HTTPS; una I
 10. En iPhone, abre el enlace HTTPS en Safari. Toca **Compartir → Añadir a pantalla de inicio**, activa **Abrir como app web** si aparece y confirma con **Añadir**. En ambos dispositivos, abre EF Tasks desde el icono y verifica el arranque sin conexión después de una primera apertura en línea.
 
 ## Despliegue
-Crear un repositorio nuevo EF-Tasks en GitHub, subir este código (incluido package-lock.json generado por npm install), importar el repositorio en Vercel como proyecto Vite. Comando de build: npm run build; salida: dist. No requiere variables de entorno. Compartir el enlace HTTPS y verificar que es accesible sin iniciar sesión.
+El código está en [GitHub](https://github.com/Elmer-Fuentes/EF-Tasks) y la PWA se puede probar en [Vercel](https://ef-tasks.vercel.app/). El proyecto usa Vite, el comando `npm run build` y la carpeta de salida `dist`. No requiere variables de entorno.
 
 ## Estructura
 - `src/main.jsx`: punto de entrada y registro del service worker.
