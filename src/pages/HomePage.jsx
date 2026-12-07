@@ -4,7 +4,7 @@ import React from 'react';
  * @author Elmer Fuentes
  * @date 2026-12-07
  */
-export default function HomePage({tasks,counts,percent,list,add,taskRow}) {
+export default function HomePage({tasks,counts,percent,list,add,loadExamples,taskRow}) {
   return (
     <div className="home-layout">
       <div className="home-summary">
@@ -30,7 +30,12 @@ export default function HomePage({tasks,counts,percent,list,add,taskRow}) {
           <button className="link" onClick={()=>list()}>Ver todas</button>
         </div>
         {tasks.filter(t=>!t.completed).slice(0,3).map(taskRow)}
-        {!counts.pending&&<div className="empty">No tienes tareas pendientes. Agrega una para comenzar.</div>}
+        {!counts.pending&&(
+          <div className="empty">
+            <p>No tienes tareas pendientes.</p>
+            {counts.total===0&&<button className="link" onClick={loadExamples}>Cargar tareas de ejemplo</button>}
+          </div>
+        )}
       </section>
     </div>
   );
