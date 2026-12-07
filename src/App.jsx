@@ -7,14 +7,15 @@ import NewTaskPage from './pages/NewTaskPage.jsx';
 import TaskListPage from './pages/TaskListPage.jsx';
 import TaskDetailPage from './pages/TaskDetailPage.jsx';
 import TaskRow from './components/TaskRow.jsx';
+import InstallButton from './components/InstallButton.jsx';
 const empty={name:'',description:'',type:'Trabajo'};
 /**
- * Coordina las pantallas, los avisos, la instalación y el acceso al repositorio de tareas.
+ * Coordina las pantallas, los avisos y el acceso al repositorio de tareas.
  * @author Elmer Fuentes
  * @date 2026-12-07
  */
 export default function App(){
- const [tasks,setTasks]=useState([]),[error,setError]=useState(''),[loading,setLoading]=useState(true),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[page,setPage]=useState('home'),[selected,setSelected]=useState(null),[form,setForm]=useState(empty),[status,setStatus]=useState('Pendientes'),[type,setType]=useState('Todos'),[notice,setNotice]=useState(''),[install,setInstall]=useState(null),[online,setOnline]=useState(navigator.onLine);
+ const [tasks,setTasks]=useState([]),[error,setError]=useState(''),[loading,setLoading]=useState(true),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[page,setPage]=useState('home'),[selected,setSelected]=useState(null),[form,setForm]=useState(empty),[status,setStatus]=useState('Pendientes'),[type,setType]=useState('Todos'),[notice,setNotice]=useState(''),[online,setOnline]=useState(navigator.onLine);
  const lock=useRef(false);
  /**
   * Abre SQLite, carga las tareas y habilita la interfaz si la lectura termina correctamente.
@@ -23,7 +24,15 @@ export default function App(){
   */
  async function initialize(){setLoading(true);setError('');try{const repo=await getRepository();setTasks(await repo.list());setReady(true)}catch(e){setReady(false);setError('No se pudo abrir SQLite. Revisa el almacenamiento y vuelve a intentar.');console.error(e)}finally{setLoading(false)}}
  useEffect(()=>{initialize()},[]);
- useEffect(()=>{const prompt=e=>{e.preventDefault();setInstall(e)},installed=()=>{setInstall(null);setNotice('Aplicación instalada.')},connection=()=>setOnline(navigator.onLine);window.addEventListener('beforeinstallprompt',prompt);window.addEventListener('appinstalled',installed);window.addEventListener('online',connection);window.addEventListener('offline',connection);return()=>{window.removeEventListener('beforeinstallprompt',prompt);window.removeEventListener('appinstalled',installed);window.removeEventListener('online',connection);window.removeEventListener('offline',connection)}},[]);
+ useEffect(()=>{
+  const connection=()=>setOnline(navigator.onLine);
+  window.addEventListener('online',connection);
+  window.addEventListener('offline',connection);
+  return ()=>{
+   window.removeEventListener('online',connection);
+   window.removeEventListener('offline',connection);
+  };
+ },[]);
  const counts=summarize(tasks), detail=tasks.find(t=>t.id===selected), percent=counts.total?Math.round(counts.completed/counts.total*100):0;
  /**
   * Impide escrituras simultáneas en la interfaz y publica el resultado cuando el repositorio confirma la transacción.
@@ -68,12 +77,6 @@ export default function App(){
   */
  async function remove(t){if(window.confirm(`¿Eliminar «${t.name}»? Esta acción no se puede deshacer.`)&&await commit(repo=>repo.remove(t.id),'Tarea eliminada.')){setPage('list');setSelected(null)}}
  /**
-  * Abre el diálogo de instalación disponible o muestra cómo acceder desde el menú del navegador.
-  * @author Elmer Fuentes
-  * @date 2026-12-07
-  */
- async function installApp(){if(install){try{await install.prompt();await install.userChoice;setInstall(null)}catch{setNotice('Usa el menú del navegador para instalar la aplicación.')}}else setNotice('En Chrome o Edge, abre el menú y selecciona Instalar aplicación o Agregar a pantalla de inicio, si está disponible.')}
- /**
   * Crea una fila con acciones de detalle, cambio de estado y eliminación.
   * @author Elmer Fuentes
   * @date 2026-12-07
@@ -87,7 +90,7 @@ export default function App(){
    <button aria-current={page==='list'&&status!=='Completadas'?'page':undefined} className={page==='list'&&status!=='Completadas'?'current':''} onClick={()=>list()}><span aria-hidden="true">☷</span>Tareas</button>
    <button aria-current={page==='list'&&status==='Completadas'?'page':undefined} className={page==='list'&&status==='Completadas'?'current':''} onClick={()=>list('Completadas')}><span aria-hidden="true">✓</span>Completadas</button>
   </nav>
-  <button className="install" onClick={installApp}>Instalar</button>
+  <InstallButton/>
  </header>
  <main>
  {!online&&<p className="offline">Sin conexión · tus tareas se guardan en este dispositivo.</p>}{error&&<p role="alert" className="error">{error}</p>}{notice&&<p role="status" className="notice">{notice}</p>}
