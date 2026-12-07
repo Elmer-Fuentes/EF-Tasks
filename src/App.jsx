@@ -96,7 +96,7 @@ export default function App(){
  {!online&&<p className="offline">Sin conexión · tus tareas se guardan en este dispositivo.</p>}{error&&<p role="alert" className="error">{error}</p>}{notice&&<p role="status" className="notice">{notice}</p>}
  {loading&&<p role="status">Abriendo base de datos SQLite…</p>}{!loading&&!ready&&<button className="primary" onClick={initialize}>Reintentar</button>}
  <fieldset disabled={!ready||busy} style={{border:0,padding:0,margin:0,minWidth:0}} aria-busy={busy||loading}>
- {ready&&page==='home'&&<HomePage tasks={tasks} counts={counts} percent={percent} list={list} add={add} taskRow={taskRow} />}
+ {ready&&page==='home'&&<HomePage tasks={tasks} counts={counts} percent={percent} list={list} add={add} loadExamples={()=>commit(repo=>repo.loadExamples(),'Lista actualizada.')} taskRow={taskRow} />}
  {ready&&page==='new'&&<NewTaskPage form={form} setForm={setForm} submit={submit} go={go} />}
  {ready&&page==='list'&&<TaskListPage status={status} setStatus={setStatus} type={type} setType={setType} tasks={tasks} taskRow={taskRow} add={add} />}
  {ready&&page==='detail'&&detail&&<TaskDetailPage detail={detail} go={go} toggle={toggle} remove={remove} />}
