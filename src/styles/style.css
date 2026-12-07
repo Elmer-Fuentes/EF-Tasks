@@ -115,3 +115,38 @@ main {
     margin-bottom: 0;
   }
 }
+
+.install {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.install img {
+  border-radius: 5px;
+}
+.install-help {
+  width: min(430px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: clamp(18px, 5vw, 28px);
+  border: 1px solid #dce5e9;
+  border-radius: 16px;
+  color: #182e39;
+  background: #fff;
+}
+.install-help::backdrop {
+  background: rgb(12 32 42 / 55%);
+}
+.install-help ol {
+  padding-inline-start: 22px;
+}
+.install-help li + li {
+  margin-top: 10px;
+}
+.install-help p,
+.install-help li {
+  line-height: 1.5;
+}
+.install-help form {
+  margin-top: 20px;
+}
