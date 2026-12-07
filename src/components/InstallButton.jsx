@@ -30,7 +30,24 @@ export default function InstallButton() {
       setInstalled(true);
     };
     window.addEventListener('appinstalled', confirmInstallation);
-    return () => window.removeEventListener('appinstalled', confirmInstallation);
+
+    let active = true;
+    const manifestUrl = new URL('/manifest.webmanifest', window.location.origin).href;
+    const appId = new URL('/', window.location.origin).href;
+    navigator.getInstalledRelatedApps?.()
+      .then(apps => {
+        if (active && apps.some(app => app.platform === 'webapp' && (app.url === manifestUrl || app.id === appId))) {
+          confirmInstallation();
+        }
+      })
+      .catch(() => {
+        // Si el navegador no puede confirmar la instalación, conserva el botón.
+      });
+
+    return () => {
+      active = false;
+      window.removeEventListener('appinstalled', confirmInstallation);
+    };
   }, []);
 
   /**
