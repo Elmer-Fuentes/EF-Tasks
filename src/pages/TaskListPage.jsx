@@ -21,8 +21,9 @@ export default function TaskListPage({status,setStatus,type,setType,tasks,taskRo
           </select>
         </label>
       </div>
-      {visibleTasks.map(taskRow)}
-      {!visibleTasks.length&&<div className="empty">No hay tareas para este filtro.</div>}
+      {visibleTasks.length ? (
+        <div className="task-results">{visibleTasks.map(taskRow)}</div>
+      ) : <div className="empty">No hay tareas para este filtro.</div>}
     </>
   );
 }
