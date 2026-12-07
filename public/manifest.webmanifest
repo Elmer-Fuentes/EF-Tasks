@@ -1,1 +1,23 @@
-{"id":"/","name":"EF Tasks","short_name":"EF Tasks","description":"Organiza tus tareas personales","lang":"es","start_url":"/","scope":"/","display":"standalone","background_color":"#f8fafb","theme_color":"#164e63","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "id": "/",
+  "name": "EF Tasks",
+  "short_name": "EF Tasks",
+  "description": "Organiza tus tareas personales",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafb",
+  "theme_color": "#164e63",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "/manifest.webmanifest",
+      "id": "https://ef-tasks.vercel.app/"
+    }
+  ],
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
