@@ -8,6 +8,7 @@ export const SCHEMA = `CREATE TABLE IF NOT EXISTS tasks (
 ); CREATE INDEX IF NOT EXISTS idx_tasks_status_type ON tasks(completed,type);`;
 export const SQL = Object.freeze({
  list: 'SELECT id,name,description,type,completed,created_at AS createdAt FROM tasks ORDER BY created_at DESC,id DESC',
+ hasTasks: 'SELECT 1 FROM tasks LIMIT 1',
  insert: 'INSERT INTO tasks(id,name,description,type,completed,created_at) VALUES (?,?,?,?,?,?)',
  toggle: 'UPDATE tasks SET completed=1-completed WHERE id=?',
  remove: 'DELETE FROM tasks WHERE id=?'
