@@ -2,7 +2,7 @@
 
 /* Mantiene la navegación móvil alineada con el contenedor y la zona segura. */
 .shell {
-  --page-width: 1280px;
+  --page-width: 1680px;
   --gutter: clamp(22px, 4vw, 48px);
 }
 nav {
@@ -98,7 +98,7 @@ main {
   }
   .home-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
     align-items: start;
     gap: clamp(24px, 4vw, 48px);
   }
@@ -113,6 +113,17 @@ main {
   }
   .home-recent > :last-child {
     margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .task-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .task-results .task {
+    margin: 0;
   }
 }
 
