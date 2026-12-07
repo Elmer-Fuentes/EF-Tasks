@@ -31,7 +31,7 @@ npm run preview
 Abrir http://localhost:4173. En un teléfono utilizar un despliegue HTTPS; una IP HTTP de la red local normalmente no permite service workers.
 
 ## Guía de pruebas manuales
-1. Inicio: comprobar contadores en cero.
+1. Inicio: en la primera apertura, comprobar dos tareas pendientes y una completada, con los mismos datos ficticios del PDF. Una base existente conserva su contenido. Si está vacía, puedes pulsar **Cargar tareas de ejemplo** en Inicio.
 2. Nueva tarea: registrar `Preparar informe`, descripción `Completar proyecto`, tipo Trabajo. Crear también una tarea de Casa y otra de Negocios.
 3. Listado: comprobar las tres tareas y filtrar por categoría.
 4. Detalle: abrir una tarea, comprobar nombre, descripción, tipo y estado.
