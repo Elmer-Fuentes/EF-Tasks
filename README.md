@@ -37,7 +37,8 @@ Abrir http://localhost:4173. En un teléfono utilizar un despliegue HTTPS; una I
 6. Eliminar: cancelar primero y luego confirmar; verificar que desaparece.
 7. Recargar la página: comprobar persistencia de las tareas restantes.
 8. Producción HTTPS: abrir una vez en línea, esperar que se active el service worker y recargar; desconectar internet y verificar que abre, permite crear tareas y conserva los datos.
-9. En Chrome Android, usar Instalar o el menú del navegador; comprobar que abre desde el icono. La disponibilidad de instalación depende del navegador.
+9. En Android, abre el enlace HTTPS en Chrome y toca **Instalar**. Si Chrome todavía no ofrece el diálogo, abre su menú y elige **Añadir a pantalla de inicio → Instalar** o **Instalar aplicación**.
+10. En iPhone, abre el enlace HTTPS en Safari. Toca **Compartir → Añadir a pantalla de inicio**, activa **Abrir como app web** si aparece y confirma con **Añadir**. En ambos dispositivos, abre EF Tasks desde el icono y verifica el arranque sin conexión después de una primera apertura en línea.
 
 ## Despliegue
 Crear un repositorio nuevo EF-Tasks en GitHub, subir este código (incluido package-lock.json generado por npm install), importar el repositorio en Vercel como proyecto Vite. Comando de build: npm run build; salida: dist. No requiere variables de entorno. Compartir el enlace HTTPS y verificar que es accesible sin iniciar sesión.
